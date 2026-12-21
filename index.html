@@ -77,11 +77,11 @@ convite({
       .from('.dentro p, .capa .dica', {autoAlpha:0, y:10, duration:.8, stagger:.15}, 1.4)
       .to('.luz', {left:'130%', duration:1.6, ease:'power1.inOut'}, 1.2);
 
-    // a igreja já aparece pronta; depois de um instante, só o zoom
-    tl.to(z, {t:1, duration:2.1, ease:'power3.inOut', onUpdate:camera}, 1.1)
-      .to(svg.querySelectorAll('path:not(.porta-c)'), {autoAlpha:0, duration:.8}, 1.6)
-      .add(capela, 2.7)
-      .to(svg, {autoAlpha:0, duration:.5, ease:'none'}, 3.6);
+    // a igreja aparece pronta e o zoom já começa, bem suave, desde o primeiro instante
+    tl.to(z, {t:1, duration:3.6, ease:'power2.inOut', onUpdate:camera}, 0)
+      .to(svg.querySelectorAll('path:not(.porta-c)'), {autoAlpha:0, duration:.9}, 1.9)
+      .add(capela, 3.1)
+      .to(svg, {autoAlpha:0, duration:.5, ease:'none'}, 4.0);
   },
   abrir:function(tl){
     tl.to('.dentro, .capa .dica', {autoAlpha:0, duration:.7, ease:'power1.inOut'})
